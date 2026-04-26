@@ -21,6 +21,26 @@ cd /home/x13/VScodeProjects/tts/silero-tts-wrapper
 python -m pip install -e .
 ```
 
+### Сборка
+Сборка Python-пакета:
+
+```bash
+cd /home/x13/VScodeProjects/tts/silero-tts-wrapper
+python -m pip install build
+python -m build
+```
+
+Сборка одного исполняемого файла через PyInstaller:
+
+```bash
+cd /home/x13/VScodeProjects/tts/silero-tts-wrapper
+python -m pip install pyinstaller
+python -m PyInstaller --clean --onefile --name silero-tts-wrapper --collect-all torch --collect-all numpy --collect-all soundfile silero_tts/__main__.py
+```
+
+На Linux результат будет в `dist/silero-tts-wrapper`, на Windows - в `dist\silero-tts-wrapper.exe`.
+Модели Silero не встраиваются в файл программы: они автоматически скачиваются через `torch.hub` при первом запуске.
+
 ### CLI
 ```bash
 python -m silero_tts --text "Привет от Silero" --out out.wav
@@ -68,6 +88,26 @@ Original project: https://github.com/snakers4/silero-models
 cd /home/x13/VScodeProjects/tts/silero-tts-wrapper
 python -m pip install -e .
 ```
+
+### Build
+Build the Python package:
+
+```bash
+cd /home/x13/VScodeProjects/tts/silero-tts-wrapper
+python -m pip install build
+python -m build
+```
+
+Build a single executable with PyInstaller:
+
+```bash
+cd /home/x13/VScodeProjects/tts/silero-tts-wrapper
+python -m pip install pyinstaller
+python -m PyInstaller --clean --onefile --name silero-tts-wrapper --collect-all torch --collect-all numpy --collect-all soundfile silero_tts/__main__.py
+```
+
+On Linux the result is `dist/silero-tts-wrapper`; on Windows it is `dist\silero-tts-wrapper.exe`.
+Silero models are not bundled into the executable: they are downloaded automatically through `torch.hub` on first use.
 
 ### CLI
 ```bash
