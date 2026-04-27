@@ -64,12 +64,27 @@ python -m silero_tts \
   --out ru.wav
 ```
 
+Список доступных моделей из metadata Silero:
+
+```bash
+python -m silero_tts --list-models
+```
+
+Чтобы обновить cache `torch.hub` перед выводом списка:
+
+```bash
+python -m silero_tts --list-models --refresh-model-list
+```
+
 ### API
 ```python
 from silero_tts import SileroTTSEngine
 
 engine = SileroTTSEngine(language="ru", model_id="v4_ru")
 engine.synthesize_to_file("Привет из API", "out.wav", speaker="baya")
+
+for model in SileroTTSEngine.list_models():
+    print(model.language, model.model_id)
 ```
 
 ## English
@@ -132,10 +147,25 @@ python -m silero_tts \
   --out ru.wav
 ```
 
+List available models from Silero metadata:
+
+```bash
+python -m silero_tts --list-models
+```
+
+Refresh the `torch.hub` cache before listing:
+
+```bash
+python -m silero_tts --list-models --refresh-model-list
+```
+
 ### API
 ```python
 from silero_tts import SileroTTSEngine
 
 engine = SileroTTSEngine(language="ru", model_id="v4_ru")
 engine.synthesize_to_file("Привет из API", "out.wav", speaker="baya")
+
+for model in SileroTTSEngine.list_models():
+    print(model.language, model.model_id)
 ```

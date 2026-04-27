@@ -1,7 +1,7 @@
 import argparse
 import sys
 
-from .engine import DEFAULT_LANGUAGE, DEFAULT_MODEL_ID, DEFAULT_SAMPLE_RATE, DEFAULT_SPEAKER, SileroTTSEngine
+from .engine import DEFAULT_LANGUAGE, DEFAULT_MODEL_ID, DEFAULT_REPO, DEFAULT_SAMPLE_RATE, DEFAULT_SPEAKER, SileroTTSEngine
 
 
 def _read_text(args: argparse.Namespace) -> str:
@@ -22,10 +22,19 @@ def main() -> int:
     parser.add_argument("--speaker", default=DEFAULT_SPEAKER, help="Voice name inside the selected model")
     parser.add_argument("--sample-rate", type=int, default=DEFAULT_SAMPLE_RATE)
     parser.add_argument("--device", choices=["auto", "cpu", "cuda"], default="auto")
-    parser.add_argument("--repo", default="snakers4/silero-models", help="torch.hub repository or local repo path")
+    parser.add_argument("--repo", default=DEFAULT_REPO, help="torch.hub repository or local repo path")
     parser.add_argument("--no-accent", action="store_true", help="Disable Russian accent placement")
     parser.add_argument("--no-yo", action="store_true", help="Disable Russian ё handling")
+    parser.add_argument("--list-models", action="store_true", help="Print available Silero TTS models and exit")
+    parser.add_argument("--refresh-model-list", action="store_true", help="Refresh torch.hub repository metadata")
     args = parser.parse_args()
+
+    if args.list_models:
+        models = SileroTTSEngine.list_models(repo=args.repo, force_reload=args.refresh_model_list)
+        print("language\tmodel_id\tsample_rates\tspeakers")
+        for model in models:
+            print(model.format_row())
+        return 0
 
     text = _read_text(args)
     if not text:
